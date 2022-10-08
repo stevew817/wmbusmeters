@@ -167,10 +167,22 @@ void WMBusEFR32::processSerialData()
         }
         if (status == TextAndNotFrame)
         {
-            std::string received(read_buffer_.begin(), read_buffer_.end());
+            // Remove detected text from buffer
+            std::string received(read_buffer_.begin(), read_buffer_.begin()+parsed_length);
+            read_buffer_.erase(read_buffer_.begin(), read_buffer_.begin()+parsed_length);
+
+            // Strip trailing newline before printing
+            if (received[received.length() - 1] == '\n')
+            {
+                received.erase(received.length() - 1);
+            }
+
+            if (received[received.length() - 1] == '\r')
+            {
+                received.erase(received.length() - 1);
+            }
+
             verbose("(efr32) says: \"%s\"\n", received.c_str());
-            read_buffer_.clear();
-            break;
         }
         if (status == ErrorInFrame)
         {
