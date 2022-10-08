@@ -5539,6 +5539,16 @@ Detected detectBusDeviceOnTTY(string tty,
         }
     }
 
+    // No bidirectional comms with EFR32, but if it was specified, let's assume it is one.
+    // assumes this device is configured for 115200 bps, which seems to be the default.
+    if (probe_for.count(BusDeviceType::DEVICE_EFR32))
+    {
+        if (detectEFR32(&detected, handler) == AccessCheck::AccessOK)
+        {
+            return detected;
+        }
+    }
+
     // We could not auto-detect either. default is DEVICE_UNKNOWN.
     return detected;
 }

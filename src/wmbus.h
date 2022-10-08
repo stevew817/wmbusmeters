@@ -49,6 +49,7 @@ bool trimCRCsFrameFormatB(std::vector<uchar> &payload);
     X(RTL433,rtl433,false,true,detectRTL433)         \
     X(RTLWMBUS,rtlwmbus,false,true,detectRTLWMBUS)   \
     X(IU880B,iu880b,true,false,detectIU880B)         \
+    X(EFR32,efr32,true,false,detectEFR32)            \
     X(SIMULATION,simulation,false,false,detectSIMULATION)
 
 enum BusDeviceType {
@@ -719,6 +720,9 @@ shared_ptr<BusDevice> openMBUS(Detected detected,
 shared_ptr<BusDevice> openRC1180(Detected detected,
                              shared_ptr<SerialCommunicationManager> manager,
                              shared_ptr<SerialDevice> serial_override);
+shared_ptr<BusDevice> openEFR32(Detected detected,
+                             shared_ptr<SerialCommunicationManager> manager,
+                             shared_ptr<SerialDevice> serial_override);
 shared_ptr<BusDevice> openRTLWMBUS(Detected detected,
                                string bin_dir,
                                bool daemon,
@@ -803,6 +807,7 @@ AccessCheck detectIU880B(Detected *detected, shared_ptr<SerialCommunicationManag
 AccessCheck detectRAWTTY(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
 AccessCheck detectMBUS(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
 AccessCheck detectRC1180(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
+AccessCheck detectEFR32(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
 AccessCheck detectRTL433(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
 AccessCheck detectRTLWMBUS(Detected *detected, shared_ptr<SerialCommunicationManager> handler);
 AccessCheck detectSKIP(Detected *detected, shared_ptr<SerialCommunicationManager> handler);

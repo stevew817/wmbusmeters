@@ -245,6 +245,12 @@ shared_ptr<BusDevice> BusManager::createWmbusObject(Detected *detected, Configur
         wmbus = openIU880B(*detected, serial_manager_, serial_override);
         break;
     }
+    case DEVICE_EFR32:
+    {
+        verbose("(efr32) on %s\n", detected->found_file.c_str());
+        wmbus = openEFR32(*detected, serial_manager_, serial_override);
+        break;
+    }
     case DEVICE_UNKNOWN:
         warning("(main) internal error! cannot create an unknown device! exiting!\n");
         if (config->daemon) {

@@ -424,6 +424,7 @@ CUL family (cul)
 Radiocraft (RC1180)
 rtl_wmbus (rtlwmbus)
 rtl_433 (rtl433)
+[EFR32 wmbus sniffer firmware](https://github.com/stevew817/wmbus_sniffer_mode_ct_efr32xg23) (efr32)
 
 Supported mbus dongles:
 Any bus controller dongle/board behaving like a plain serial port.
