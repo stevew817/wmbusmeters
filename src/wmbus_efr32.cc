@@ -104,7 +104,7 @@ bool WMBusEFR32::ping()
 
 string WMBusEFR32::getDeviceId()
 {
-    return serial()->device();
+    return "efr32";
 }
 
 string WMBusEFR32::getDeviceUniqueId()
