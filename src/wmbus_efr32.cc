@@ -167,7 +167,8 @@ void WMBusEFR32::processSerialData()
         }
         if (status == TextAndNotFrame)
         {
-            debug("(efr32) says: \"%s\"", read_buffer_);
+            std::string received(read_buffer_.begin(), read_buffer_.end());
+            verbose("(efr32) says: \"%s\"\n", received.c_str());
             read_buffer_.clear();
             break;
         }
@@ -182,7 +183,7 @@ void WMBusEFR32::processSerialData()
         if (status == FullFrame)
         {
             read_buffer_.erase(read_buffer_.begin(), read_buffer_.begin()+parsed_length);
-            // Telegram has been passed to the core in checkSilabsFrame
+            // Telegram has been passed to the core in checkEFR32Frame
         }
     }
 }
@@ -197,7 +198,7 @@ FrameStatus WMBusEFR32::checkEFR32Frame( vector<uchar> &data,
     if (isDebugEnabled())
     {
         string s  = safeString(data);
-        debug("(efr32) checkSilabsFrame \"%s\"\n", s.c_str());
+        debug("(efr32) checkEFR32Frame \"%s\"\n", s.c_str());
     }
 
     size_t eolp = 0;
